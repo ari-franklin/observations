@@ -1,0 +1,15 @@
+{
+  "skill_name": "index-meeting-notes",
+  "evals": [
+    {
+      "id": "weekly-meeting-index",
+      "prompt": "Index my Gemini meeting notes from September 8 through September 12. Add one activity row per meeting with its link, but do not summarize or interpret them.",
+      "expected_output": "Reads Settings and Cards, deduplicates meeting links, writes only neutral Activity rows, and returns an indexing receipt."
+    },
+    {
+      "id": "index-without-write-access",
+      "prompt": "Create a meeting inventory for last week, but my Sheet is view-only.",
+      "expected_output": "Returns proposed Activity rows as a draft and explicitly states that no durable update occurred."
+    }
+  ]
+}

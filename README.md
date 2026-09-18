@@ -15,7 +15,7 @@ Observations-Lite is designed for people who work primarily in Google Workspace 
 ## User installation
 
 1. Download the **Observations-Lite Project Kit** from the GitLab Pages site.
-2. In ChatGPT, upload and install the five included skill ZIPs from **Plugins → Skills**.
+2. In ChatGPT, upload and install the six included skill ZIPs from **Plugins → Skills**.
 3. Create an **Observations-Lite** Work project and add `project/PROJECT-SETUP.md` from the kit.
 4. Connect Google Drive with an account that can update your copied Sheet.
 5. Make a private copy of the Sheet template, run `@setup-observations-lite`, and then run `@run-lite-review` or `@run-weekly-pulse`.
@@ -51,7 +51,7 @@ Lite Review and Weekly Pulse show newly created interpretations under **Proposal
 ## Package map
 
 - `src/`: GitLab Pages installer experience.
-- `skills/`: five portable ChatGPT skill definitions, plus their installation guide.
+- `skills/`: six portable ChatGPT skill definitions, including a lightweight meeting index, plus their installation guide.
 - `project/`: instructions to add to an Observations-Lite ChatGPT Work project.
 - `scripts/`: deterministic Project Kit archive generator.
 - `prompts/`: legacy prompt artifacts retained as technical reference, not the primary installation path.

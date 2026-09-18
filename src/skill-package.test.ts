@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 const root = resolve(process.cwd(), 'skills')
 const skillFiles = [
   'setup-observations-lite/SKILL.md',
+  'index-meeting-notes/SKILL.md',
   'run-lite-review/SKILL.md',
   'run-weekly-pulse/SKILL.md',
   'review-observations-proposals/SKILL.md',
@@ -12,8 +13,8 @@ const skillFiles = [
 ]
 
 describe('Observations-Lite skill package', () => {
-  it('ships five named skills with Settings-first evidence boundaries', () => {
-    expect(skillFiles).toHaveLength(5)
+  it('ships six named skills with Settings-first evidence boundaries', () => {
+    expect(skillFiles).toHaveLength(6)
     for (const file of skillFiles) expect(readFileSync(resolve(root, file), 'utf8')).toContain('name:')
 
     const lite = readFileSync(resolve(root, 'run-lite-review/SKILL.md'), 'utf8')

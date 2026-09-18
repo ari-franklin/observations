@@ -13,6 +13,7 @@ describe('Observations-Lite Project Kit', () => {
 
     const expectedSkills = [
       'setup-observations-lite',
+      'index-meeting-notes',
       'run-lite-review',
       'run-weekly-pulse',
       'review-observations-proposals',

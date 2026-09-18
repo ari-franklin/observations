@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import App from './App'
+
+afterEach(cleanup)
 
 describe('Observations-Lite installer', () => {
   it('presents a tangible Project Kit download and template copy action', () => {
@@ -10,5 +12,14 @@ describe('Observations-Lite installer', () => {
     expect(screen.getByRole('link', { name: 'Download Observations-Lite Project Kit' })).toHaveAttribute('download')
     expect(screen.getByRole('link', { name: /Make a copy of the Sheet template/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Copy setup prompt' })).not.toBeInTheDocument()
+  })
+
+  it('explains each installed skill with its cadence and purpose', () => {
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: '@index-meeting-notes' })).toBeInTheDocument()
+    expect(screen.getByText(/Each item below is a ChatGPT skill/)).toBeInTheDocument()
+    expect(screen.getAllByText('Recommended cadence')).toHaveLength(6)
+    expect(screen.getAllByText('Why it matters')).toHaveLength(6)
   })
 })
