@@ -1,93 +1,79 @@
-# observations-light
+# Observations-Lite
 
+An internal Google Sheets and ChatGPT workflow for turning meeting notes into a personal knowledge and context system.
 
+Observations-Lite is designed for people who work primarily in Google Workspace and ChatGPT. It keeps the durable workspace in a private Google Sheet, makes source and behavior choices editable in one Settings tab, and keeps interpretation under human review.
 
-## Getting started
+## What it does
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- Captures only novel, traceable quotes, activities, and artifacts automatically.
+- Preserves source links and verbatim quote wording in `Cards`.
+- Sends assumptions, learnings, insights, decisions, outcome interpretations, and interpretive connections to `Review` for approval.
+- Lets each user choose Gemini Notes (recommended), a Drive folder, or specific Docs as a source.
+- Uses no API key, Apps Script, model backend, or Codex installation. Optional weekday and weekly schedules are created only when a user asks ChatGPT Work to create them.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## User installation
 
-## Add your files
+1. Download the **Observations-Lite Project Kit** from the GitLab Pages site.
+2. In ChatGPT, upload and install the five included skill ZIPs from **Plugins → Skills**.
+3. Create an **Observations-Lite** Work project and add `project/PROJECT-SETUP.md` from the kit.
+4. Connect Google Drive with an account that can update your copied Sheet.
+5. Make a private copy of the Sheet template, run `@setup-observations-lite`, and then run `@run-lite-review` or `@run-weekly-pulse`.
+6. Optionally ask Work to create a weekday Lite Review or weekly Pulse schedule after the first successful manual run.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+The private Sheet copy is a separate, deliberate step: it gives the user ownership in the correct Google account. The Project Kit does not create a Sheet in someone’s Drive automatically.
 
+## How it works
+
+```text
+Chosen meeting notes
+        ↓
+ChatGPT Work skill (reads Settings first)
+        ↓
+Cards: traceable evidence only
+        ↓
+Review: interpretation awaiting user decision
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/organization/products/shop-next-web/observations-light.git
-git branch -M main
-git push -uf origin main
+
+Settings is the authority on every run. Users can change the source mode, source scope, review window, team context, auto-capture behavior, and approval boundary without editing prompts or code.
+
+Lite Review and Weekly Pulse show newly created interpretations under **Proposals to review now** in the same chat response. `@review-observations-proposals` is optional: use it later to work through an existing Review backlog.
+
+## Evidence rules
+
+| Automatically capture | Send for approval |
+| --- | --- |
+| Traceable quotes | Assumptions |
+| Activities | Learnings and insights |
+| Artifacts | Decisions |
+| Source links | Outcome interpretations and interpretive connections |
+
+## Package map
+
+- `src/`: GitLab Pages installer experience.
+- `skills/`: five portable ChatGPT skill definitions, plus their installation guide.
+- `project/`: instructions to add to an Observations-Lite ChatGPT Work project.
+- `scripts/`: deterministic Project Kit archive generator.
+- `prompts/`: legacy prompt artifacts retained as technical reference, not the primary installation path.
+- `template/`: clean-template provenance and schema guidance.
+- `docs/`: technical reference and troubleshooting detail.
+
+## Maintainer setup
+
+Requirements: Node.js 22 or later and access to this internal GitLab project.
+
+```sh
+npm install
+npm run test
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-## Integrate with your tools
+The build is static and uses `/observations-lite/` as its deployment base path. It generates `public/downloads/observations-lite-project-kit.zip` before building, and GitLab Pages configuration lives in `.gitlab-ci.yml`.
 
-* [Set up project integrations](https://gitlab.com/organization/products/shop-next-web/observations-light/-/settings/integrations)
+## Boundaries and support
 
-## Collaborate with your team
+The package never stores or verifies Google Drive credentials. ChatGPT access to Drive depends on the user's plan and workspace permissions. If a file is unavailable, use `@troubleshoot-observations-access`; it guides the user to reconnect Drive, choose the intended Google account, request sharing access, or select a Doc manually.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+For product changes, preserve the evidence boundary: raw traceable evidence may be captured automatically, while interpretation remains review-gated.
