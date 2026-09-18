@@ -70,7 +70,7 @@ npm run lint
 npm run build
 ```
 
-The build is static and uses `/observations-lite/` as its deployment base path. It generates `public/downloads/observations-lite-project-kit.zip` before building, and GitLab Pages configuration lives in `.gitlab-ci.yml`.
+The build is static and uses the Pages domain root as its deployment base path. It generates `public/downloads/observations-lite-project-kit.zip` before building, and GitLab Pages configuration lives in `.gitlab-ci.yml`.
 
 ## Boundaries and support
 
