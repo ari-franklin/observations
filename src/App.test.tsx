@@ -12,6 +12,7 @@ describe('Observations-Lite installer', () => {
     expect(screen.getByRole('link', { name: 'Download Observations-Lite Project Kit' })).toHaveAttribute('download')
     expect(screen.getByRole('link', { name: /Make a copy of the Sheet template/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Copy setup prompt' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Before you start' })).toBeInTheDocument()
   })
 
   it('explains each installed skill with its cadence and purpose', () => {

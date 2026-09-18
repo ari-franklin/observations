@@ -21,6 +21,19 @@ export default function App() {
         </ul>
       </section>
 
+      <section className="readiness-section" aria-labelledby="readiness-title">
+        <h2 id="readiness-title">Before you start</h2>
+        <div className="readiness-content">
+          <p>Take two minutes to check these three things. It can save you a frustrating setup later.</p>
+          <ol className="readiness-list">
+            <li><strong>ChatGPT can add skills</strong><span>You can find the Skills area in your ChatGPT workspace.</span></li>
+            <li><strong>ChatGPT can open Google Drive</strong><span>You can connect the Google account where your meeting notes live.</span></li>
+            <li><strong>ChatGPT can update a Google Sheet</strong><span>You can let it add notes to your own copy of the template.</span></li>
+          </ol>
+          <p className="readiness-note"><strong>Not sure about one of these?</strong> You can still download the Project Kit. During setup, ChatGPT will tell you what is missing. If it cannot update Sheets, nothing will be saved until your workspace admin enables that permission.</p>
+        </div>
+      </section>
+
       <section id="install" className="install-section" aria-labelledby="install-title">
         <h2 id="install-title">Install the capability</h2>
         <ol>
