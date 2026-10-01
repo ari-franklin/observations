@@ -227,7 +227,7 @@ fix: derive Gemini meeting date from filename
 
 After this amendment phase, repeat the Phase 4 release audit.
 
-## Phase 4 — Release audit [S]
+## Phase 4 — Release audit [S] ✅
 
 1. Re-read `design.md`, the REASONS prompt, and the generated ZIP. Confirm every design failure mode and accepted limitation has a code, documentation, or manual-test disposition.
 2. Confirm `reference/gemini-to-notion-source/` is tracked as reference-only but absent from the ZIP, and no external operation was performed.

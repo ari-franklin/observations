@@ -1,10 +1,10 @@
 # Build Progress: Gemini Meeting Importer
 
 > **Plan**: `.project-notes/stories/2026-09-30-NA-gemini-meeting-importer/plan.md`
-> **Plan checksum**: `083d466c`
+> **Plan checksum**: `70b1e683`
 > **Started**: 2026-10-01 17:01 CDT
-> **Last updated**: 2026-10-01 17:34 CDT
-> **Status**: Blocked pending user Git action
+> **Last updated**: 2026-10-01 17:38 CDT
+> **Status**: Complete — repository work
 > **Builder model**: Codex
 > **Planner model**: Codex
 
@@ -17,7 +17,7 @@
 | 2 | Installation, skill, and product language | ✅ Complete | 2026-10-01 17:28 CDT |
 | 3 | Automated and manual verification | ✅ Complete | 2026-10-01 17:30 CDT |
 | 3.5 | Source-date contract amendment | ✅ Complete | 2026-10-01 17:34 CDT |
-| 4 | Release audit | ❌ Blocked | — |
+| 4 | Release audit | ✅ Complete | 2026-10-01 17:38 CDT |
 
 ---
 
@@ -212,3 +212,32 @@ fix: derive Gemini meeting date from filename
 ### Release Status
 
 Code and package checks are ready. Release remains blocked only until the user stages and commits the local `reference/gemini-to-notion-source/` directory as reference-only material; builder must not run Git write commands.
+
+---
+
+## Phase 4: Release audit — final
+
+**Status**: ✅ Complete — repository work
+**Completed**: 2026-10-01 17:38 CDT
+**Builder model**: Codex
+
+### Audit Results
+
+| Audit item | Result | Evidence |
+| --- | --- | --- |
+| Committed feature state | ✅ | `e5dc298e40ba2acfb743e9f9d72106be3a7a0217` — `feat: add optional Gemini meeting importer` |
+| Research reference tracking | ✅ | The three files in `reference/gemini-to-notion-source/` are tracked. |
+| Generated-kit boundary | ✅ | Kit contains the importer and five skill bundles; it contains neither the research source nor the retired manual-index skill. |
+| Source-date contract | ✅ | Filename parser and its fallback regression test pass. |
+| Quality gates | ✅ | Lint, type check, tests (5/5), and production build pass after the commit. |
+| External-operation boundary | ✅ | No Sheet, OAuth, trigger, email, or publication action was performed. |
+
+### Remaining User-Owned Acceptance
+
+Run the clean-copy Apps Script checklist in `apps-script/gemini-meeting-importer/README.md` with a Google account and copied Sheet. This repository audit cannot verify OAuth, real Drive visibility, trigger scheduling, or email delivery.
+
+### Suggested Commit Message
+
+```text
+feat: add optional Gemini meeting importer
+```
