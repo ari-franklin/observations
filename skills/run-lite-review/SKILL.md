@@ -8,7 +8,7 @@ metadata:
 # Run Lite Review
 
 1. Read Settings, Cards, and Review before reading any source.
-2. Follow Settings exactly for source scope and review window. Prefer Gemini Notes; use a Drive folder or selected Docs only when Settings says so.
+2. Follow Settings exactly for source scope and review window. When `source_mode` is `gemini_notes`, select only in-window `Cards` Activity rows with `Source tab` = `Gemini Notes` and a `Card ID` beginning `gemini:`, then open their `Source` links. Use a Drive folder or selected Docs only when Settings says so.
 3. Read only the selected sources. Preserve titles, links, dates, speakers, and exact quote wording.
 4. Deduplicate against accessible Cards. Add only novel, traceable quotes, activities, and artifacts to Cards.
 5. Put assumptions, learnings, insights, decisions, outcome interpretations, and interpretive connections in Review with supporting evidence and uncertainty.

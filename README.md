@@ -10,15 +10,15 @@ Observations-Lite is designed for people who work primarily in Google Workspace 
 - Preserves source links and verbatim quote wording in `Cards`.
 - Sends assumptions, learnings, insights, decisions, outcome interpretations, and interpretive connections to `Review` for approval.
 - Lets each user choose Gemini Notes (recommended), a Drive folder, or specific Docs as a source.
-- Uses no API key, Apps Script, model backend, or Codex installation. Optional weekday and weekly schedules are created only when a user asks ChatGPT Work to create them.
+- Uses no API key, model backend, or Codex installation. An optional, user-owned Apps Script imports Gemini note metadata only; optional weekday and weekly ChatGPT schedules are created only when a user asks.
 
 ## User installation
 
 1. Download the **Observations-Lite Project Kit** from the GitLab Pages site.
-2. In ChatGPT, upload and install the six included skill ZIPs from **Plugins → Skills**.
+2. In ChatGPT, upload and install the five included skill ZIPs from **Plugins → Skills**.
 3. Create an **Observations-Lite** Work project and add `project/PROJECT-SETUP.md` from the kit.
 4. Connect Google Drive with an account that can update your copied Sheet.
-5. Make a private copy of the Sheet template, run `@setup-observations-lite`, and then run `@run-lite-review` or `@run-weekly-pulse`.
+5. Make a private copy of the Sheet template and run `@setup-observations-lite`. If you chose Gemini Notes, optionally install the one-time importer in `apps-script/gemini-meeting-importer/` before running `@run-lite-review` or `@run-weekly-pulse`.
 6. Optionally ask Work to create a weekday Lite Review or weekly Pulse schedule after the first successful manual run.
 
 The private Sheet copy is a separate, deliberate step: it gives the user ownership in the correct Google account. The Project Kit does not create a Sheet in someone’s Drive automatically.
@@ -51,7 +51,8 @@ Lite Review and Weekly Pulse show newly created interpretations under **Proposal
 ## Package map
 
 - `src/`: GitLab Pages installer experience.
-- `skills/`: six portable ChatGPT skill definitions, including a lightweight meeting index, plus their installation guide.
+- `skills/`: five portable ChatGPT skill definitions and their installation guide.
+- `apps-script/gemini-meeting-importer/`: an optional one-time Sheets importer for Gemini note metadata.
 - `project/`: instructions to add to an Observations-Lite ChatGPT Work project.
 - `scripts/`: deterministic Project Kit archive generator.
 - `prompts/`: legacy prompt artifacts retained as technical reference, not the primary installation path.

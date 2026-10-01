@@ -5,6 +5,7 @@ import process from 'node:process'
 
 const root = process.cwd()
 const skillsDir = resolve(root, 'skills')
+const importerDir = resolve(root, 'apps-script', 'gemini-meeting-importer')
 const outputDir = resolve(root, 'public/downloads')
 const stagingDir = resolve(root, '.project-kit')
 const packageName = 'observations-lite-project-kit.zip'
@@ -13,9 +14,11 @@ rmSync(stagingDir, { recursive: true, force: true })
 mkdirSync(join(stagingDir, 'skills'), { recursive: true })
 cpSync(resolve(root, 'project'), join(stagingDir, 'project'), { recursive: true })
 cpSync(resolve(root, 'skills', 'README.md'), join(stagingDir, 'skills', 'README.md'))
+cpSync(importerDir, join(stagingDir, 'apps-script', 'gemini-meeting-importer'), { recursive: true })
 
 for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue
+  if (entry.name === 'index-meeting-notes') continue
 
   const skillName = entry.name
   cpSync(join(skillsDir, skillName), join(stagingDir, 'skills', skillName), { recursive: true })

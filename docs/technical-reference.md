@@ -13,9 +13,11 @@ The installer is a Vite + React application. It contains no authentication, serv
 
 `vite.config.ts` sets `base` to `/observations-light/`; retain that value while this project deploys as a GitLab Pages project site.
 
-## Safe extension boundary
+## Optional Gemini importer
 
-Any future Apps Script or scheduled integration must preserve the same evidence boundary: raw traceable evidence may be captured automatically; interpretations remain review-gated. It must not require a user API key in the standard installer path.
+`apps-script/gemini-meeting-importer/` is a user-installed, Sheets-bound Apps Script. It discovers accessible Docs named with the `Notes by Gemini` suffix and writes metadata-only Activity Cards. It uses a script lock, a durable `gemini:` Card ID, a 24-hour initial cursor, and one approximate ten-minute trigger. It does not read document bodies or call external services.
+
+The standard installer path still requires no API key. Raw traceable evidence may be captured automatically; interpretations remain review-gated.
 
 ## Release checks
 

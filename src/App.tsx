@@ -15,7 +15,7 @@ export default function App() {
         <h2 id="value-title">What you get</h2>
         <ul className="value-grid">
           <li>A Google Sheet that keeps your meeting links, useful quotes, files, notes, and decisions together</li>
-          <li>Six simple ChatGPT skills to set things up, collect meeting links, save useful details, and help when something is blocked</li>
+          <li>Five simple ChatGPT skills to set things up, save useful details, and help when something is blocked</li>
           <li>Automatic saving for exact quotes, meeting links, and files you mention</li>
           <li>A ChatGPT conversation where you decide what a meeting note means before it becomes a takeaway</li>
         </ul>
@@ -64,7 +64,7 @@ export default function App() {
 
       <section aria-labelledby="limits-title">
         <h2 id="limits-title">Costs and limits</h2>
-        <div className="costs"><p>Nothing is added until you run a skill. Schedules are optional and start turned off. You do not need an API key or technical setup.</p><p className="cost-note">These estimates assume a small group of meeting notes at a time. Longer notes or a larger date range use more of your ChatGPT allowance.</p><dl><div><dt>Setup</dt><dd>~500–1,000 tokens</dd></div><div><dt>Meeting list</dt><dd>~500–1,500 tokens</dd></div><div><dt>Quick check-in</dt><dd>~1,500–3,000 tokens</dd></div><div><dt>Weekly check-in</dt><dd>~3,000–6,000 tokens</dd></div><div><dt>Review ideas</dt><dd>~750–1,500 tokens</dd></div></dl><p className="cost-total"><strong>Typical month:</strong> ~10,000–18,000 tokens for weekday quick check-ins and one weekly check-in, depending on how many notes you have. A meeting list adds ~500–1,500 tokens each time.</p></div>
+        <div className="costs"><p>Nothing is added until you run a skill. Schedules are optional and start turned off. You do not need an API key. The optional Gemini importer is a one-time setup in your copied Sheet.</p><p className="cost-note">These estimates assume a small group of meeting notes at a time. Longer notes or a larger date range use more of your ChatGPT allowance.</p><dl><div><dt>Setup</dt><dd>~500–1,000 tokens</dd></div><div><dt>Quick check-in</dt><dd>~1,500–3,000 tokens</dd></div><div><dt>Weekly check-in</dt><dd>~3,000–6,000 tokens</dd></div><div><dt>Review ideas</dt><dd>~750–1,500 tokens</dd></div></dl><p className="cost-total"><strong>Typical month:</strong> ~10,000–18,000 tokens for weekday quick check-ins and one weekly check-in, depending on how many notes you have.</p></div>
       </section>
     </main>
   )

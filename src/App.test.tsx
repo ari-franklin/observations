@@ -18,9 +18,9 @@ describe('Observations-Lite installer', () => {
   it('explains each installed skill with its cadence and purpose', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: '@index-meeting-notes' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '@setup-observations-lite' })).toBeInTheDocument()
     expect(screen.getByText(/Each item below is a ChatGPT skill/)).toBeInTheDocument()
-    expect(screen.getAllByText('Recommended cadence')).toHaveLength(6)
-    expect(screen.getAllByText('Why it matters')).toHaveLength(6)
+    expect(screen.getAllByText('Recommended cadence')).toHaveLength(5)
+    expect(screen.getAllByText('Why it matters')).toHaveLength(5)
   })
 })
