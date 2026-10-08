@@ -1,80 +1,88 @@
-# Observations-Lite
+# Observations
 
-An internal Google Sheets and ChatGPT workflow for turning meeting notes into a personal knowledge and context system.
+Observations is a privacy-conscious workflow for turning meeting notes into a personal, reviewable knowledge system. It pairs a private Google Sheet with reusable ChatGPT skills, helping you retain traceable context without treating every inference as fact.
 
-Observations-Lite is designed for people who work primarily in Google Workspace and ChatGPT. It keeps the durable workspace in a private Google Sheet, makes source and behavior choices editable in one Settings tab, and keeps interpretation under human review.
+## Why Observations
 
-## What it does
+Meeting notes contain useful evidence—quotes, activities, links, and artifacts—but the meaning of that evidence requires judgment. Observations keeps those two jobs separate:
 
-- Captures only novel, traceable quotes, activities, and artifacts automatically.
-- Preserves source links and verbatim quote wording in `Cards`.
-- Sends assumptions, learnings, insights, decisions, outcome interpretations, and interpretive connections to `Review` for approval.
-- Lets each user choose Gemini Notes (recommended), a Drive folder, or specific Docs as a source.
-- Uses no API key, model backend, or Codex installation. An optional, user-owned Apps Script imports Gemini note metadata only; optional weekday and weekly ChatGPT schedules are created only when a user asks.
-
-## User installation
-
-1. Download the **Observations-Lite Project Kit** from the GitLab Pages site.
-2. In ChatGPT, upload and install the five included skill ZIPs from **Plugins → Skills**.
-3. Create an **Observations-Lite** Work project and add `project/PROJECT-SETUP.md` from the kit.
-4. Connect Google Drive with an account that can update your copied Sheet.
-5. Make a private copy of the Sheet template and run `@setup-observations-lite`. If you chose Gemini Notes, optionally install the one-time importer in `apps-script/gemini-meeting-importer/` before running `@run-lite-review` or `@run-weekly-pulse`.
-6. Optionally ask Work to create a weekday Lite Review or weekly Pulse schedule after the first successful manual run.
-
-The private Sheet copy is a separate, deliberate step: it gives the user ownership in the correct Google account. The Project Kit does not create a Sheet in someone’s Drive automatically.
-
-## How it works
+- Capture source-backed material in a durable `Cards` workspace.
+- Send interpretations, decisions, and insights to `Review` for a person to approve.
+- Keep scope, source selection, and review behavior in a single Settings tab.
 
 ```text
 Chosen meeting notes
         ↓
-ChatGPT Work skill (reads Settings first)
+ChatGPT skill reads Settings
         ↓
-Cards: traceable evidence only
+Cards: traceable evidence
         ↓
-Review: interpretation awaiting user decision
+Review: interpretations awaiting approval
 ```
 
-Settings is the authority on every run. Users can change the source mode, source scope, review window, team context, auto-capture behavior, and approval boundary without editing prompts or code.
+## What’s included
 
-Lite Review and Weekly Pulse show newly created interpretations under **Proposals to review now** in the same chat response. `@review-observations-proposals` is optional: use it later to work through an existing Review backlog.
+- A static React landing page for explaining and installing the workflow.
+- Five portable ChatGPT skills for setup, lightweight review, weekly pulse, proposal review, and access troubleshooting.
+- An optional Google Apps Script importer for Gemini meeting-note metadata.
+- A project setup guide, reusable prompts, technical documentation, and a deterministic Project Kit generator.
 
-## Evidence rules
+## Evidence boundary
 
-| Automatically capture | Send for approval |
+| Captured automatically | Requires review |
 | --- | --- |
 | Traceable quotes | Assumptions |
 | Activities | Learnings and insights |
-| Artifacts | Decisions |
-| Source links | Outcome interpretations and interpretive connections |
+| Artifacts and source links | Decisions and outcome interpretations |
 
-## Package map
+This boundary is intentional: source material can be collected when it is traceable; an interpretation only becomes durable after human approval.
 
-- `src/`: GitLab Pages installer experience.
-- `skills/`: five portable ChatGPT skill definitions and their installation guide.
-- `apps-script/gemini-meeting-importer/`: an optional one-time Sheets importer for Gemini note metadata.
-- `project/`: instructions to add to an Observations-Lite ChatGPT Work project.
-- `scripts/`: deterministic Project Kit archive generator.
-- `prompts/`: legacy prompt artifacts retained as technical reference, not the primary installation path.
-- `template/`: clean-template provenance and schema guidance.
-- `docs/`: technical reference and troubleshooting detail.
+## Getting started
 
-## Maintainer setup
+1. Build the Project Kit with `npm run package-skills`.
+2. Install the included skill packages from `skills/` in a ChatGPT workspace that supports skills.
+3. Create an **Observations-Lite** ChatGPT project and add [`project/PROJECT-SETUP.md`](project/PROJECT-SETUP.md).
+4. Connect Google Drive with the account that owns your private Sheet copy.
+5. Copy the Sheet template, then run `@setup-observations-lite`.
+6. If using Gemini Notes, optionally install the importer in [`apps-script/gemini-meeting-importer/`](apps-script/gemini-meeting-importer/) before your first review.
 
-Requirements: Node.js 22 or later and access to this internal GitLab project.
+Schedules are optional. Start with a manual Lite Review or Weekly Pulse, then add a cadence only when it is useful to you.
+
+## Repository guide
+
+- [`src/`](src/) — landing-page source.
+- [`skills/`](skills/) — portable ChatGPT skill definitions and installation guide.
+- [`apps-script/gemini-meeting-importer/`](apps-script/gemini-meeting-importer/) — optional one-time importer.
+- [`project/`](project/) — ChatGPT project setup instructions.
+- [`scripts/`](scripts/) — Project Kit archive generator.
+- [`docs/`](docs/) — technical reference.
+- [`template/`](template/) — template provenance and schema guidance.
+- [`prompts/`](prompts/) — retained prompt artifacts.
+
+## Local development
+
+Requires Node.js 22 or later.
 
 ```sh
 npm install
+npm run dev
+```
+
+Before contributing, run the full verification suite:
+
+```sh
 npm run test
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-The build is static and uses the Pages domain root as its deployment base path. It generates `public/downloads/observations-lite-project-kit.zip` before building, and GitLab Pages configuration lives in `.gitlab-ci.yml`.
+`npm run build` regenerates `public/downloads/observations-lite-project-kit.zip` and builds the static landing page into `dist/`.
 
-## Boundaries and support
+## Privacy and access
 
-The package never stores or verifies Google Drive credentials. ChatGPT access to Drive depends on the user's plan and workspace permissions. If a file is unavailable, use `@troubleshoot-observations-access`; it guides the user to reconnect Drive, choose the intended Google account, request sharing access, or select a Doc manually.
+Observations does not store or validate Google Drive credentials. Access to Google Drive depends on the account, workspace, and permissions you choose. If a source cannot be read or a Sheet cannot be updated, use `@troubleshoot-observations-access` to diagnose the gap; no durable update should occur until access is available.
 
-For product changes, preserve the evidence boundary: raw traceable evidence may be captured automatically, while interpretation remains review-gated.
+## Contributing
+
+Keep the evidence boundary intact: automatically captured content must be traceable to a source, and interpretations must remain review-gated until explicitly approved.
