@@ -1,0 +1,43 @@
+{
+  "skill_name": "weekly-prep",
+  "evals": [
+    {
+      "id": "decision-first-site-standards-prep",
+      "prompt": "Run Weekly Prep for site standards before Thursday pre-IPM using the live roadmap, read-only PROJ Jira, accepted site standards Observations, and KCPI dashboard.",
+      "expected_output": "A decision-first briefing placing Pre-IPM decisions and Recommended active priorities (3-5 Now items) at the top, followed by Proposed roadmap movements, Dependencies, compact diagnostics, and Source roster, without mutating Jira, roadmap, or Cards.",
+      "assertions": [
+        "Pre-IPM decisions and evidence questions appear before diagnostics.",
+        "Recommended active priorities stay within 3 to 5 Now items unless an explicit exception is stated.",
+        "Other-team Observations are excluded unless explicitly labeled External context.",
+        "No roadmap, Jira, or Observations Card mutation is performed."
+      ]
+    },
+    {
+      "id": "strict-explicit-jira-matching",
+      "prompt": "A roadmap card has no Jira URL, but a PROJ ticket has a similar title. Run Weekly Prep.",
+      "expected_output": "The briefing does not link the ticket as verified execution for the roadmap card; any plausible unlinked match is marked Unverified.",
+      "assertions": [
+        "Roadmap card is not matched to Jira by title similarity.",
+        "Unlinked plausible relationship is explicitly labeled Unverified."
+      ]
+    },
+    {
+      "id": "pause-for-missing-roadmap-and-kcpi",
+      "prompt": "Run Weekly Prep when both the live roadmap URL and KCPI dashboard fail to load in the browser.",
+      "expected_output": "The run pauses before creating a Weekly Prep artifact and requests both screenshots in one concise prompt.",
+      "assertions": [
+        "Both missing screenshots are requested together in a single prompt.",
+        "No Weekly Prep artifact is created until screenshots are provided or a partial briefing is explicitly requested."
+      ]
+    },
+    {
+      "id": "generalized-team-no-notion",
+      "prompt": "Run Weekly Prep for a different team (for example AI Acceleration) with its own roadmap URL and Jira project key TEAM.",
+      "expected_output": "The skill operates cleanly for the requested team using Google Sheets Observations Cards filtered by team, with zero Notion references.",
+      "assertions": [
+        "Filters accepted Observations strictly to the requested team.",
+        "Contains zero Notion URLs or hardcoded single-person names."
+      ]
+    }
+  ]
+}

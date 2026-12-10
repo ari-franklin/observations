@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-receipt.schema.json",
+  "title": "Outcome Agent Run Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agent",
+    "package_version",
+    "scheduled_task",
+    "started_at",
+    "completed_at",
+    "reporting_window",
+    "timezone",
+    "source_freshness",
+    "artifacts",
+    "state",
+    "warnings",
+    "pending_approvals",
+    "signals"
+  ],
+  "properties": {
+    "agent": { "type": "string", "minLength": 1 },
+    "package_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "scheduled_task": { "type": ["string", "null"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": "string", "format": "date-time" },
+    "reporting_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" }
+      }
+    },
+    "timezone": { "const": "America/Chicago" },
+    "source_freshness": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "state", "detail"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "state": { "enum": ["Fresh", "Stale", "Unavailable", "Not comparable"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "location", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "location": { "type": ["string", "null"] },
+          "status": { "enum": ["verified", "pending", "not_applicable"] }
+        }
+      }
+    },
+    "state": { "enum": ["complete", "partial", "awaiting_approval", "blocked"] },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "pending_approvals": { "type": "array", "items": { "type": "string" } },
+    "signals": {
+      "type": "array",
+      "items": { "$ref": "agent-signal.schema.json" }
+    }
+  }
+}

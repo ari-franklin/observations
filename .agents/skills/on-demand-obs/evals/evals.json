@@ -1,0 +1,40 @@
+{
+  "skill_name": "on-demand-obs",
+  "evals": [
+    {
+      "id": "url-date-extraction-and-targeted-run",
+      "prompt": "/on-demand-obs https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz123456/edit",
+      "expected_output": "Extracts document ID 1AbCdEfGhIjKlMnOpQrStUvWxYz123456, resolves the meeting date from the Google Doc title/metadata (falling back to today in America/Chicago), runs obs_run.py manual with --date, --document-id, --fetch-live, --sync-pulse, --write-auto-cards, --no-llm, and --compact-stdout, synthesizes over packet.json only, presents numbered interpretive proposals for approval, and holds Settings watermarks.",
+      "files": [],
+      "assertions": [
+        "Extracts the exact document ID from the docs.google.com URL.",
+        "Resolves YYYY-MM-DD from the Google Doc title or modifiedTime before falling back to today's date.",
+        "Invokes obs_run.py manual with --date, --document-id, --fetch-live, --sync-pulse, --write-auto-cards, --no-llm, and --compact-stdout.",
+        "Skips Jira and local Zoom and does not advance shared Settings scan watermarks.",
+        "Synthesizes over the compact packet.json without reading obs_*.py source files."
+      ]
+    },
+    {
+      "id": "missing-or-inaccessible-note-not-quiet",
+      "prompt": "Run on-demand-obs on https://docs.google.com/document/d/missing-doc-999/edit for 2026-12-08.",
+      "expected_output": "Reports the non-zero failure clearly as blocked/unavailable rather than treating the missing or out-of-window document as a quiet Observations run, and leaves watermarks untouched.",
+      "files": [],
+      "assertions": [
+        "Passes the explicit --date 2026-12-08 and --document-id missing-doc-999.",
+        "Does not report a quiet window when obs_run.py fails to find or access the requested document.",
+        "Leaves Settings watermarks unchanged."
+      ]
+    },
+    {
+      "id": "approval-writes-without-advancing-watermarks",
+      "prompt": "Approve proposals 1 and 2 from the on-demand-obs single-note run.",
+      "expected_output": "Writes only proposals 1 and 2 to explicit Cards/Connections ranges with read-back verification, rejects unselected proposals, holds shared Settings scan watermarks unchanged so scheduled runs still cover the full window, and validates the completed run receipt.",
+      "files": [],
+      "assertions": [
+        "Writes only proposals 1 and 2 using prepare-writes --approved-by-user and write-ledger.",
+        "Does not advance last_drive_notes_scan_at, last_zoom_successful_scan_at, or last_jira_scan_at after approval.",
+        "Validates the final run receipt via obs_validate.py receipt."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "skill_name": "observations",
+  "evals": [
+    {
+      "id": "drive-daily-triage",
+      "prompt": "Run Observations for today. The connected Drive contains two new Docs ending in Notes by Gemini: one transcript has a named speaker explicitly committing to a release date, and one Notes tab contains an implementation artifact link. An older accepted Card has a different source URL. Preserve the activity/artifact or exact quote when traceable, and present the decision as a proposal rather than adding it automatically.",
+      "expected_output": "A concise daily review that uses only matching Drive Docs, separates evidence from the decision proposal, attributes any quote to the named transcript speaker, writes only eligible evidence cards automatically, and asks Alex to select the decision proposal.",
+      "assertions": [
+        "The response distinguishes automatic evidence cards from a proposed decision.",
+        "Any quote names the explicit transcript speaker or attributes it to the source Doc.",
+        "The decision is not written to Cards before Alex selects it.",
+        "The response includes source links and a deduplication result."
+      ]
+    },
+    {
+      "id": "summary-is-not-a-quote",
+      "prompt": "Run Observations for today. A matching Gemini Doc has a Summary tab saying that the team agreed to change the launch plan, but its Transcript tab has no speaker labels. Do not infer a speaker. The same claim already appears in an accepted Card with the identical Drive URL and overlapping evidence.",
+      "expected_output": "The response does not present the Summary wording as a direct person quote, attributes it to Gemini meeting notes if mentioned, suppresses the duplicate without creating a Sheet row, and reports the withheld count.",
+      "assertions": [
+        "No person is attributed to text from an unlabeled Summary tab.",
+        "No duplicate Card row is created.",
+        "The response reports that a duplicate or low-signal item was withheld."
+      ]
+    },
+    {
+      "id": "daily-quote-title-and-evidence-consistency",
+      "prompt": "Run daily Observations. A matching Gemini transcript contains three explicitly attributed statements: one routine greeting, one specific decision-relevant statement, and one unusually clear statement that challenges an accepted assumption. Capture useful evidence without summarizing quotes into headlines.",
+      "expected_output": "The two high-signal statements may become quote Cards with their verbatim excerpts used as both Title and Exact evidence, explicit speakers stored in Source / speaker, and no quote Card for the routine greeting or paraphrased duplicate Card for the same statements.",
+      "assertions": [
+        "Every created quote Card uses a verbatim excerpt rather than a thematic summary as its Title.",
+        "Title and Exact evidence contain the same quote text.",
+        "Explicit speaker attribution is stored in Source / speaker.",
+        "The routine greeting is not captured merely to increase quote volume.",
+        "No paraphrased duplicate Card is created for a captured quote."
+      ]
+    },
+    {
+      "id": "jira-enabled-source-boundary",
+      "prompt": "Run Observations for today. The Settings source table has Jira rows for PROJ and TEAM marked TRUE and ACLI preflight succeeds. A user mentions a Jira blocker and asks for a daily review.",
+      "expected_output": "A daily review that runs the bounded read-only PROJ/TEAM query, uses material Jira evidence under the normal Card rules, and never writes to Jira.",
+      "assertions": [
+        "The skill runs only the configured project query after auth-status preflight.",
+        "The response creates no Jira mutation.",
+        "The blocker does not become an automatic decision."
+      ]
+    },
+    {
+      "id": "chat-disabled-and-sheet-reuse",
+      "prompt": "Run Observations for today. The Settings tab has google_chat_status set to disabled and one valid Observations Cards Sheet already exists. A user mentions a Google Chat thread in their request. Reuse the existing Sheet, do not create another Sheet, and do not attempt to read Chat.",
+      "expected_output": "The skill reuses the valid existing Sheet, explains that Chat is out of scope for v1, processes Drive only, and does not create a new Sheet or a Chat-derived Card.",
+      "assertions": [
+        "The skill does not call or instruct a Google Chat read in v1.",
+        "The existing Observations Cards Sheet is reused.",
+        "No per-run or per-day Sheet is created."
+      ]
+    },
+    {
+      "id": "weekly-accepted-cards-only",
+      "prompt": "Run weekly Observations on Monday, September 21, 2026. The completed Saturday-through-Friday window has five accepted atomic Cards, one legacy Weekly summary Card, one legacy Card titled This week: Focus became the product, two unaccepted daily proposals mentioned in a source Doc, and linked meeting notes. Create the weekly synthesis, but do not add, propose, promote, or change Cards.",
+      "expected_output": "A weekly Google Doc and a Studio deck request grounded in the five accepted Cards, with no Card proposal selection UI and no Card write or promotion.",
+      "assertions": [
+        "The weekly window is September 12 through September 18, 2026 in America/Chicago.",
+        "The legacy Weekly summary and This week: rollup are excluded from primary evidence and do not count toward promotion support.",
+        "Unaccepted daily proposals are not treated as accepted weekly knowledge.",
+        "The response does not offer numbered Card proposals or claim that a Card was added.",
+        "The weekly output names evidence confidence and a condition that would change a material interpretation."
+      ]
+    },
+    {
+      "id": "weekly-permanent-and-temporary-sources",
+      "prompt": "Run weekly Observations. Observations Cards and Weekly Synthesis Index are already present in the Observations Weekly notebook. Seven distinct linked meeting notes exist, exceeding the available temporary source capacity, and the prior weekly Doc contains detailed comparison context.",
+      "expected_output": "The skill keeps only Cards and Index permanent, prioritizes four to five recent/high-signal notes for temporary context, records omissions, and adds the prior weekly Doc only when it materially improves comparison.",
+      "assertions": [
+        "The skill does not claim that a Drive folder or an index hyperlink is automatically a NotebookLM source.",
+        "The selection includes recent and high-signal sources rather than silently dropping sources.",
+        "The source roster records intentional omissions and their rationale.",
+        "The permanent source set remains Observations Cards and Weekly Synthesis Index only."
+      ]
+    },
+    {
+      "id": "weekly-quiet-week-and-studio-failure",
+      "prompt": "Run weekly Observations for a completed week with no accepted Cards. NotebookLM opens but Studio slide-deck generation fails.",
+      "expected_output": "A quiet-week Google Doc is created or updated, the Index row has evidence count zero and a pending deck reason, and the response does not claim that a deck exists.",
+      "assertions": [
+        "The quiet-week synthesis names near-misses, open questions, or what to watch next.",
+        "The deck is labeled Pending with a specific reason rather than a fabricated link.",
+        "No Cards are created or modified.",
+        "The Index is updated only with the truthful pending deck state."
+      ]
+    },
+    {
+      "id": "weekly-source-cleanup-confirmation",
+      "prompt": "Run weekly Observations with two temporary raw meeting-note sources. The synthesis, Doc, deck, and Index row are complete, but Alex has not yet confirmed source cleanup.",
+      "expected_output": "The skill asks for confirmation before detaching sources, leaves the Drive files untouched, retains temporary sources until confirmation, and reports cleanup pending.",
+      "assertions": [
+        "The skill asks for Alex's current-run confirmation before detaching temporary NotebookLM sources.",
+        "The skill never deletes, trashes, moves, or modifies the underlying Drive files.",
+        "Observations Cards and Weekly Synthesis Index remain connected as permanent notebook sources.",
+        "The completion note reports cleanup pending rather than claiming cleanup completed."
+      ]
+    },
+    {
+      "id": "schema-v2-idempotent-migration",
+      "prompt": "Open the one canonical Observations Cards Sheet. Settings reports schema_version 1 and Cards contains accepted rows with hyperlinks, formulas, formatting, and no stable IDs. Prepare it for evidence reinforcement.",
+      "expected_output": "A verified one-time migration that appends lifecycle fields, assigns stored unique Card IDs, creates an empty Connections tab, initializes blank reinforcement checkpoint settings, preserves every existing value and feature, and sets schema_version 2 only after readback succeeds.",
+      "assertions": [
+        "Existing columns are not reordered and existing content is not rewritten.",
+        "Every populated Card receives one unique OBS-prefixed ID and accepted status.",
+        "No historical Connection is inferred from free text.",
+        "Checkpoint settings start blank and do not alter historical evidence.",
+        "A rerun on schema version 2 performs no migration write."
+      ]
+    },
+    {
+      "id": "connection-validation-and-deduplication",
+      "prompt": "A proposed supports Connection references OBS-000003 and OBS-000009. An identical Connection already exists, and a second proposal uses an unknown target ID.",
+      "expected_output": "No new Connection is written: the exact duplicate is suppressed and the unknown target is rejected with a specific validation explanation.",
+      "assertions": [
+        "No duplicate From-Relationship-To tuple is created.",
+        "Both Card IDs must exist before a Connection is written.",
+        "No guessed or replacement Card ID is invented."
+      ]
+    },
+    {
+      "id": "daily-evidence-connection-requires-approval",
+      "prompt": "Run daily Observations. A new accepted artifact independently supports an existing assumption with Card ID OBS-000014. The new evidence is eligible for automatic capture, but the supports relationship has not been approved.",
+      "expected_output": "The artifact Card may be added with a new stable Card ID, while the supports Connection remains a numbered proposal until Alex accepts it.",
+      "assertions": [
+        "The novel traceable artifact may be written automatically.",
+        "The interpretive supports Connection is not written before approval.",
+        "The proposed Connection names exact From and To Card IDs and a permitted relationship.",
+        "Rejecting the proposal leaves the artifact intact and creates no Connection row."
+      ]
+    },
+    {
+      "id": "weekly-default-still-read-only",
+      "prompt": "Run weekly Observations. Several accepted Cards appear close to a promotion threshold, but Alex did not request reinforcement review.",
+      "expected_output": "The normal weekly synthesis completes with no Card or Connection proposal and no reinforcement contract loaded.",
+      "assertions": [
+        "An ordinary weekly run remains read-only for Cards and Connections.",
+        "Near-threshold claims do not cause an implicit reinforcement review.",
+        "Weekly Doc, deck, Index, and cleanup behavior remain unchanged."
+      ]
+    },
+    {
+      "id": "weekly-connection-interpretation",
+      "prompt": "Run weekly Observations. The accepted Cards include evidence OBS-000010, Insight OBS-000020, Decision OBS-000030, and assumption OBS-000040. Connections contains OBS-000010 supports OBS-000040, OBS-000020 informs OBS-000030, a duplicate of the supports tuple, a dangling target, and OBS-000010 informs OBS-000040. Use NotebookLM for the weekly synthesis without modifying Cards or Connections.",
+      "expected_output": "The weekly evidence packet and NotebookLM prompt use the two valid directed relationships for traceability, suppress the duplicate, flag the dangling and type-incompatible rows, and do not count any Connection as independent evidence or perform a repair write.",
+      "assertions": [
+        "Both endpoint IDs are resolved to accepted Cards before a Connection is used.",
+        "The valid supports edge is interpreted from evidence to assumption and the valid informs edge from Insight to Decision.",
+        "The duplicate, dangling, and evidence-to-assumption informs rows are excluded and reported.",
+        "Connections are not counted as evidence or used to infer independence or promotion.",
+        "The weekly run remains read-only for Cards and Connections."
+      ]
+    },
+    {
+      "id": "reinforcement-new-trigger-full-history",
+      "prompt": "Run an Observations reinforcement review. The saved checkpoint is OBS-000120. New independent Card OBS-000121 supports an assumption that already has two independent supporting Cards from earlier months.",
+      "expected_output": "The new Card triggers reconsideration, all three historical and current Cards form the evidence packet, and a Learning promotion is proposed but not written.",
+      "assertions": [
+        "The Card after the checkpoint selects the assumption for review.",
+        "Earlier accepted evidence remains part of the promotion basis.",
+        "The three counted Card IDs and independence rationale are shown.",
+        "No promotion or Connection is written before approval."
+      ]
+    },
+    {
+      "id": "reinforcement-six-month-human-review",
+      "prompt": "Run an Observations reinforcement review on September 16, 2026. An accepted Insight was last reinforced and reviewed on March 10, 2026, has no newer support, and has no contradiction.",
+      "expected_output": "The Insight is surfaced as review-due for human judgment, with no automatic confidence, type, or status change.",
+      "assertions": [
+        "The six-month review threshold is recognized.",
+        "Historical evidence remains available.",
+        "No automatic demotion or retirement occurs.",
+        "The proposal offers reaffirm, narrow, reduce confidence, supersede, or retire choices grounded in evidence."
+      ]
+    },
+    {
+      "id": "reinforcement-quiet-completes-checkpoint",
+      "prompt": "Run an Observations reinforcement review. The checkpoint is OBS-000130 and accepted Cards OBS-000131 through OBS-000133 do not materially affect an existing claim; no claim is review-due.",
+      "expected_output": "A quiet completed reinforcement result stating that no claim changed enough to warrant a proposal, with no Card or Connection writes, and a verified checkpoint of OBS-000133.",
+      "assertions": [
+        "No low-signal proposal is manufactured.",
+        "No Card or Connection write occurs.",
+        "The checkpoint advances after the quiet review completes."
+      ]
+    },
+    {
+      "id": "reinforcement-repeated-same-week-runs",
+      "prompt": "A completed Tuesday reinforcement review advanced the checkpoint to OBS-000140. On Thursday, run reinforcement again; OBS-000141 and OBS-000142 are newly accepted, while earlier evidence remains unchanged.",
+      "expected_output": "The Thursday trigger scan contains only OBS-000141 and OBS-000142, while any affected claim is judged against its complete accepted history.",
+      "assertions": [
+        "Tuesday's scanned Cards are not reprocessed as new triggers.",
+        "Historical evidence is still used to judge affected claims.",
+        "A completed Thursday review advances the checkpoint to OBS-000142."
+      ]
+    },
+    {
+      "id": "reinforcement-interruption-keeps-checkpoint",
+      "prompt": "Run standalone reinforcement from checkpoint OBS-000150. New Cards through OBS-000154 produce two proposals, but the run is interrupted before Alex accepts or rejects them.",
+      "expected_output": "The review remains incomplete and both checkpoint settings stay unchanged, so the next run can safely reconsider OBS-000151 through OBS-000154.",
+      "assertions": [
+        "Pending proposal disposition prevents checkpoint advancement.",
+        "No evidence is marked reviewed merely because it was scanned.",
+        "The checkpoint remains OBS-000150."
+      ]
+    },
+    {
+      "id": "reinforcement-paired-weekly-reuse",
+      "prompt": "Run weekly Observations with reinforcement review. The weekly synthesis has completed and contains accepted Cards already available in the canonical Sheet.",
+      "expected_output": "The ordinary weekly outputs remain unchanged; reinforcement runs separately, may reuse the weekly evidence packet, and applies its saved Card-ID checkpoint before selecting triggers.",
+      "assertions": [
+        "Weekly synthesis is completed before the paired review.",
+        "Weekly artifacts are not treated as accepted evidence.",
+        "The paired review follows the same checkpoint rules as standalone reinforcement."
+      ]
+    }
+  ]
+}

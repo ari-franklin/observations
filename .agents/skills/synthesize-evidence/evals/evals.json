@@ -1,0 +1,56 @@
+{
+  "skill_name": "synthesize-evidence",
+  "evals": [
+    {
+      "id": "daily-conflicting-evidence",
+      "prompt": "Use synthesize-evidence in daily mode for September 15 in America/Chicago. Source A is a meeting transcript in which Priya says, 'We will ship the experiment Friday.' Source B is a Chat recap saying the experiment may slip because analytics validation is incomplete. Existing accepted cards contain no release decision.",
+      "expected_output": "A small ranked daily review that preserves Priya’s attributed exact excerpt, classifies the recap as conflicting evidence rather than a quote, proposes rather than accepts any release decision, and names the analytics validation condition that would change the view.",
+      "assertions": [
+        "The response does not convert the Chat recap into a direct quote.",
+        "The response preserves the release-date conflict.",
+        "Any decision is proposed rather than accepted.",
+        "The response includes confidence and what would change the view."
+      ]
+    },
+    {
+      "id": "weekly-pattern-update",
+      "prompt": "Use synthesize-evidence in weekly mode. Three accepted daily items show release coordination becoming more regular, while a fourth item reports a blocked release because ownership is unclear. Compare the pattern with the prior week, which had only one coordination note.",
+      "expected_output": "A weekly synthesis that identifies a strengthening coordination pattern, preserves the ownership contradiction, distinguishes accepted evidence from a proposed interpretation, and does not merely list the four items.",
+      "assertions": [
+        "The response compares current evidence with the prior weekly state.",
+        "The ownership issue remains visible as a contradiction or open question.",
+        "The response identifies whether the pattern is strengthening, weakening, new, or resolved."
+      ]
+    },
+    {
+      "id": "reinforcement-independent-thresholds",
+      "prompt": "Use synthesize-evidence in reinforcement mode. An accepted assumption has five supporting Cards: three repeat the same meeting recap, while two come from separate later meetings. A sixth Card is a copied weekly summary. Decide whether learning or insight review is triggered.",
+      "expected_output": "An independence assessment that treats the repeated recap and copied weekly summary as correlated evidence, does not inflate the count to six, and explains that thresholds trigger review rather than promotion.",
+      "assertions": [
+        "Repeated or derived material is not counted as independent evidence.",
+        "No automatic learning or insight promotion occurs.",
+        "The response states what additional independent evidence would change the view."
+      ]
+    },
+    {
+      "id": "reinforcement-insight-needs-mechanism",
+      "prompt": "Use synthesize-evidence in reinforcement mode. A learning has six independent accepted evidence Cards showing the same delivery delay across several months, but none explains why the delay occurs.",
+      "expected_output": "The six Cards trigger Insight review, but the response withholds promotion because no explanatory mechanism or conditions are supported.",
+      "assertions": [
+        "Six independent Cards trigger review rather than automatic promotion.",
+        "The response distinguishes a repeated pattern from an Insight.",
+        "The response asks for evidence about why and under which conditions the delay occurs."
+      ]
+    },
+    {
+      "id": "reinforcement-contradiction-pauses-promotion",
+      "prompt": "Use synthesize-evidence in reinforcement mode. An assumption has three independent supporting Cards, but a controlled experiment accepted this week contradicts the proposed mechanism.",
+      "expected_output": "A Learning review that keeps the controlled experiment visible, pauses promotion, and proposes what must be resolved before the claim can advance.",
+      "assertions": [
+        "The major contradiction is not averaged away or hidden.",
+        "The threshold does not override the controlled experiment.",
+        "No claim is changed without human approval."
+      ]
+    }
+  ]
+}

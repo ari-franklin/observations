@@ -1,0 +1,1 @@
+../../../contracts/observations/chat-receiver-contract.md

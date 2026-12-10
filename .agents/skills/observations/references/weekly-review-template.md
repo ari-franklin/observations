@@ -1,0 +1,1 @@
+../../../contracts/observations/weekly-review-template.md

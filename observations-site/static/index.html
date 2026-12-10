@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Observations — Daily &amp; Weekly Evidence Review (Observations)</title>
+    <meta
+      name="description"
+      content="Observations turns meetings and delivery updates into a calm, traceable review queue in your own Google Sheet—with human approval and 96%+ lower token spend."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        --ink: #18312e;
+        --leaf: #327164;
+        --mint: #d8e9d7;
+        --paper: #f5f2e9;
+        --sun: #e4b23a;
+        --line: rgba(24, 49, 46, 0.18);
+        --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Alexal, sans-serif;
+        --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      .nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+      .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
+      .brand-mark { display: inline-grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: Georgia, serif; font-size: 16px; font-style: italic; }
+      .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 600; }
+      .nav-links > a:not(.nav-cta) { opacity: 0.72; }
+      .nav-cta { padding: 9px 15px; border: 1px solid var(--ink); border-radius: 100px; }
+      .hero { padding: 112px 0 96px; max-width: 1120px; }
+      .eyebrow, .kicker { display: flex; align-items: center; gap: 9px; color: var(--leaf); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+      .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--sun); }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 860px; margin: 20px 0 25px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(53px, 8vw, 106px); font-weight: 400; letter-spacing: -0.07em; line-height: 0.92; }
+      h1 em { color: var(--leaf); }
+      .hero-copy { max-width: 600px; color: #405a55; font-size: 20px; line-height: 1.5; }
+      .hero-actions { display: flex; align-items: center; gap: 26px; margin-top: 34px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; border-radius: 100px; padding: 14px 20px; font-size: 14px; font-weight: 700; transition: transform 0.2s ease, background 0.2s ease; cursor: pointer; }
+      .button:hover { transform: translateY(-2px); }
+      .button-primary { background: var(--ink); color: #fffdf8; }
+      .button-dark { width: 100%; background: var(--ink); color: #ffffff; }
+      .button-outline { width: 100%; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+      .text-link { border-bottom: 1px solid var(--ink); padding-bottom: 3px; font-size: 14px; font-weight: 700; }
+      .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 74px; color: #5f716c; font-size: 13px; }
+      .note-dot { width: 9px; height: 9px; border: 2px solid var(--leaf); border-radius: 50%; flex-shrink: 0; }
+      .signal-strip { background: var(--mint); border-top: 1px solid rgba(50, 113, 100, 0.15); border-bottom: 1px solid rgba(50, 113, 100, 0.15); }
+      .strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .strip-grid p { margin: 0; padding: 18px 24px; border-left: 1px solid rgba(50, 113, 100, 0.18); font-family: var(--font-mono); font-size: 11px; line-height: 1.4; text-align: center; }
+      .strip-grid p:first-child { border-left: 0; }
+      .section { padding: 112px 0; }
+      .section-heading { max-width: 620px; }
+      .kicker { margin-bottom: 17px; }
+      h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5.2vw, 67px); font-weight: 400; letter-spacing: -0.055em; line-height: 0.99; }
+      .workflow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); }
+      .practice-box { margin-top: 40px; padding: 28px 32px; background: #fffdf7; border: 1px solid var(--line); }
+      .practice-label { margin-bottom: 16px; color: var(--leaf); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+      .practice-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 36px; margin: 0; padding: 0; list-style: none; }
+      .practice-list li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; color: #405a55; font-size: 15px; line-height: 1.55; }
+      .practice-num { color: var(--leaf); font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding-top: 2px; }
+      .practice-list strong { color: var(--ink); }
+      .workflow-card { min-height: 248px; background: var(--paper); padding: 24px; }
+      .step-number { color: var(--leaf); font-family: var(--font-mono); font-size: 12px; }
+      .workflow-card h3 { margin: 49px 0 13px; font-size: 19px; letter-spacing: -0.035em; }
+      .workflow-card p, .source-item p, .source-intro, .approval-section p, .install-copy > p:not(.kicker) { color: #526863; font-size: 15px; line-height: 1.55; }
+      .dark-section { background: var(--ink); color: #f9f7ee; }
+      .source-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 96px; }
+      .kicker-light { color: #b8d8c8; }
+      .source-intro { color: #b6c7bf; max-width: 440px; margin-top: 26px; }
+      .source-intro code { display: inline; padding: 2px 6px; background: rgba(255, 255, 255, 0.14); color: #f9f7ee; margin: 0; }
+      .source-list { border-top: 1px solid rgba(255, 255, 255, 0.24); }
+      .source-item { display: grid; grid-template-columns: 45px 1fr; gap: 12px; padding: 23px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+      .source-item > span { color: var(--sun); font-family: var(--font-mono); font-size: 11px; padding-top: 4px; }
+      .source-item h3 { margin-bottom: 5px; font-size: 18px; letter-spacing: -0.03em; }
+      .source-item p { color: #bbcac3; margin: 0; }
+      .approval-section { display: grid; grid-template-columns: 0.55fr 1.45fr; gap: 35px; align-items: start; }
+      .approval-label { padding-top: 13px; color: var(--leaf); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .approval-section p { max-width: 600px; font-size: 17px; }
+      .onboarding-prompt { margin-top: 28px; padding: 20px 24px; background: #fffdf7; border: 1px solid var(--line); }
+      .onboarding-prompt .cmd-box { margin: 10px 0 0; }
+      .install { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; margin-bottom: 112px; padding: 56px; background: var(--sun); }
+      .install h2 { font-size: clamp(38px, 4.5vw, 61px); }
+      .install-copy > p:not(.kicker) { color: #4e3d14; }
+      .install-panel { align-self: center; padding: 27px; background: #fffdf7; box-shadow: 10px 10px 0 rgba(24, 49, 46, 0.15); }
+      .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 20px; padding: 4px; background: #eef1e9; border-radius: 100px; }
+      .mode-tab { border: 0; background: transparent; color: #526863; padding: 9px 10px; border-radius: 100px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; font-family: inherit; }
+      .mode-tab.is-active { background: var(--ink); color: #fffdf8; }
+      .upgrade-callout { margin-bottom: 14px; padding: 10px 12px; background: var(--mint); color: var(--ink); font-size: 12.5px; line-height: 1.45; }
+      .tab-panel[hidden] { display: none; }
+      .status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 18px; color: #63726d; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+      .status-pill { border: 1px solid #9fb1aa; border-radius: 100px; padding: 5px 8px; }
+      .download-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+      .cmd-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding: 10px 12px; background: #eef1e9; }
+      .cmd-box code { margin: 0; padding: 0; background: transparent; font-size: 12px; font-family: var(--font-mono); overflow-wrap: anywhere; }
+      .copy-btn { border: 1px solid var(--ink); background: #fffdf7; color: var(--ink); border-radius: 100px; padding: 5px 12px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit; }
+      .install-steps { margin: 18px 0 0; padding-left: 18px; color: #405a55; font-size: 13px; line-height: 1.55; }
+      .install-steps li { margin-bottom: 8px; }
+      .install-steps code, .fine-print code { display: inline; margin: 0; padding: 1px 5px; background: #eef1e9; color: var(--ink); font-family: var(--font-mono); font-size: 11.5px; }
+      .inline-link { text-decoration: underline; color: var(--leaf); font-weight: 600; }
+      .fine-print { margin: 15px 0 0; color: #63726d; font-size: 12px; line-height: 1.45; }
+      .footer { display: flex; align-items: center; justify-content: space-between; padding: 0 0 34px; color: #65736e; font-size: 13px; }
+      .footer .brand { color: var(--ink); }
+      .footer p { margin: 0; }
+      @media (max-width: 780px) {
+        .shell { width: min(100% - 32px, 1120px); }
+        .nav-links > a:not(.nav-cta) { display: none; }
+        .hero { padding: 76px 0 70px; }
+        .strip-grid, .workflow-grid, .practice-list, .source-layout, .approval-section, .install { grid-template-columns: 1fr; }
+        .strip-grid p { border-left: 0; border-top: 1px solid rgba(50, 113, 100, 0.18); }
+        .strip-grid p:first-child { border-top: 0; }
+        .section { padding: 74px 0; }
+        .workflow-card { min-height: 0; }
+        .workflow-card h3 { margin-top: 34px; }
+        .source-layout { gap: 42px; }
+        .install { gap: 28px; padding: 30px 24px; margin-bottom: 74px; }
+        .mode-tabs { grid-template-columns: 1fr; border-radius: 16px; }
+        .footer { align-items: flex-start; gap: 20px; flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Observations home"><span class="brand-mark">O</span>Observations</a>
+        <div class="nav-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#sources">Sources</a>
+          <a href="#onboarding">Onboarding</a>
+          <a href="#upgrade" data-open-upgrade>Upgrade</a>
+          <a class="nav-cta" href="#install">Install</a>
+        </div>
+      </nav>
+
+      <section class="hero shell" id="top">
+        <div class="eyebrow"><span></span> Observations · Direct API &amp; Token-Optimized v4.4</div>
+        <h1>Work moves fast.<br /><em>Keep the meaning.</em></h1>
+        <p class="hero-copy">
+          Observations turns your meetings and delivery updates into a calm, traceable review queue in your own Google
+          Sheet—with full quality, human approval, and a ~10,000 tokens/month cap per user.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#install">Install Observations <span>↓</span></a>
+          <a class="text-link" href="#upgrade" data-open-upgrade>Already installed? Upgrade to v4.4 <span>→</span></a>
+          <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-dot"></span> Built for review, not automatic conclusions. Evidence is captured only when you run a review.
+        </div>
+      </section>
+
+      <section class="signal-strip">
+        <div class="shell strip-grid">
+          <p><strong>&le;10K</strong> — Monthly token cap per user (0 tokens on quiet weeks)</p>
+          <p><strong>96%+</strong> — Smaller ledger context vs. reading full Cards</p>
+          <p><strong>0</strong> — Databases or paid add-ons required (stdlib Python 3.12+)</p>
+        </div>
+      </section>
+
+      <section class="section shell" id="how-it-works">
+        <div class="section-heading">
+          <p class="kicker">The daily &amp; weekly rhythm</p>
+          <h2>From a noisy week to a review worth having.</h2>
+        </div>
+        <div class="practice-box">
+          <p class="practice-label">What it looks like in practice</p>
+          <ul class="practice-list">
+            <li>
+              <span class="practice-num">01</span>
+              <span><strong>Run a weekly review (automatic or on demand):</strong> Summarizes the week’s meetings, verbatim speaker-attributed quotes, artifacts, and scoped Jira activity.</span>
+            </li>
+            <li>
+              <span class="practice-num">02</span>
+              <span><strong>Review the findings and choose what to save:</strong> Read a concise recap, then approve only the decisions, learnings, insights, or tasks you want added to your private Google Sheet.</span>
+            </li>
+            <li>
+              <span class="practice-num">03</span>
+              <span><strong>Trigger a daily or single-meeting review anytime:</strong> Need to capture yesterday’s sync right away? Run a manual review on demand without waiting for the weekly cadence.</span>
+            </li>
+            <li>
+              <span class="practice-num">04</span>
+              <span><strong>Build a reusable memory over time:</strong> Every approved card lives in your own <code>Observations Cards</code> Google Sheet, making it easy to spot recurring patterns and ground future planning in real evidence.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="step-number">01</span>
+            <h3>Collect only what changed</h3>
+            <p>Preflights today’s Gemini meeting notes, optional local Zoom transcripts, and scoped read-only Jira updates—short-circuiting quiet days at near-zero token cost.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">02</span>
+            <h3>Keep evidence honest</h3>
+            <p>Separates facts, verbatim speaker-attributed quotes, signals, and interpretations. A recap or paraphrase never becomes a quote.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">03</span>
+            <h3>Deduplicate without bloat</h3>
+            <p>Checks against your entire Observations Cards Sheet using compact range reads or local BM25 Top-K—cutting historical ledger context by over 96%.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">04</span>
+            <h3>Let people decide</h3>
+            <p>Auto-saves only novel, traceable activities, artifacts, and verbatim excerpts. Assumptions, learnings, insights, decisions, and tasks stay numbered proposals until you approve them.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section dark-section" id="sources">
+        <div class="shell source-layout">
+          <div>
+            <p class="kicker kicker-light">Private by default</p>
+            <h2>Enough context to be useful.<br />Not so much that it becomes noise.</h2>
+            <p class="source-intro">
+              Everything lives in your own your Google Drive and Google Sheet. Turn sources on or off anytime in the
+              <code>Settings</code> tab without reinstalling.
+            </p>
+          </div>
+          <div class="source-list">
+            <article class="source-item">
+              <span>01</span>
+              <div>
+                <h3>Google Drive</h3>
+                <p>Gemini meeting notes whose titles end in “Notes by Gemini.” Reads Summary &amp; Notes first, pulling transcript slices only when needed.</p>
+              </div>
+            </article>
+            <article class="source-item">
+              <span>02</span>
+              <div>
+                <h3>Google Sheets</h3>
+                <p>Your private “Observations Cards” Sheet is the single system of record—no external database, API key, or Apps Script required.</p>
+              </div>
+            </article>
+            <article class="source-item">
+              <span>03</span>
+              <div>
+                <h3>Local Zoom (Optional)</h3>
+                <p>Read-only local .txt transcripts with SHA-256 attribution and automatic correlation against Gemini notes so one meeting never counts twice.</p>
+              </div>
+            </article>
+            <article class="source-item">
+              <span>04</span>
+              <div>
+                <h3>Jira (Optional, Read-Only)</h3>
+                <p>Scoped daily activity for your configured project keys. Observations never creates or mutates Jira tickets.</p>
+              </div>
+            </article>
+            <article class="source-item">
+              <span>05</span>
+              <div>
+                <h3>NotebookLM (Weekly)</h3>
+                <p>Optional Friday executive briefing &amp; track-specific Studio decks grounded in accepted Cards and high-signal raw notes.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell approval-section">
+        <div class="approval-label">The guardrail</div>
+        <div>
+          <h2>It can surface evidence.<br />It cannot decide what it means for you.</h2>
+          <p>
+            Activities, artifacts, and verbatim speaker-attributed excerpts are preserved only when novel and traceable.
+            Assumptions, learnings, insights, decisions, and connections always stay numbered proposals until you choose
+            which ones to accept.
+          </p>
+        </div>
+      </section>
+
+      <section class="section shell" id="onboarding">
+        <div class="section-heading">
+          <p class="kicker">Guided setup · ChatGPT Work &amp; Antigravity</p>
+          <h2>First-time onboarding, step by step.</h2>
+        </div>
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="step-number">STEP A</span>
+            <h3>Manual or Automatic?</h3>
+            <p>Choose on-demand runs (“Run daily Observations”) or opt in to a recurring weekday 5:00 PM daily + Friday 9:00 AM weekly schedule (ChatGPT Work Scheduled Tasks or Antigravity <code>/schedule</code>). Approval gates still apply either way.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">STEP B</span>
+            <h3>Which Jira board(s)?</h3>
+            <p>Pick your your Jira project keys (e.g., <code>PROJ</code>, <code>TEAM</code>, or your own board) or reply “none” to skip Jira. Access is strictly read-only—Observations never creates or edits tickets.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">STEP C</span>
+            <h3>Google Drive &amp; Sheet</h3>
+            <p>Connect Drive, import the data-free <code>Observations Cards</code> template, confirm your “Notes by Gemini” suffix and timezone, and save your Sheet/folder IDs in <code>Settings</code>.</p>
+          </article>
+          <article class="workflow-card">
+            <span class="step-number">STEP D</span>
+            <h3>Local Zoom &amp; Teams (Optional)</h3>
+            <p>Antigravity/CLI users can point to their local Zoom transcripts folder; everyone can optionally add 1–3 team names or bets so Top-K matching feels tailored from day one.</p>
+          </article>
+        </div>
+        <div class="onboarding-prompt">
+          <span class="step-number">KICKOFF PROMPT (CHATGPT WORK OR ANTIGRAVITY)</span>
+          <div class="cmd-box">
+            <code id="onboarding-cmd">Set up Observations for me — walk me through choosing manual vs. automatic runs, my Jira project keys, my Google Sheet, optional Zoom transcripts, and my teams/bets.</code>
+            <button type="button" id="copy-onboarding-btn" class="copy-btn">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="install shell" id="install">
+        <div class="install-copy">
+          <p class="kicker">Install Observations</p>
+          <h2>Set it up once in five minutes.</h2>
+          <p>
+            Pick <strong>ChatGPT Work</strong> if you want a zero-code setup in your browser, or
+            <strong>Antigravity / Codex / CLI</strong> if you work locally and want local Zoom transcript slicing and
+            deterministic BM25 scripts.
+          </p>
+        </div>
+
+        <div class="install-panel" id="upgrade">
+          <div class="mode-tabs" role="tablist" aria-label="Choose your installation or upgrade path">
+            <button type="button" role="tab" id="tab-chatgpt" aria-selected="true" aria-controls="panel-chatgpt" class="mode-tab is-active">
+              ChatGPT Work
+            </button>
+            <button type="button" role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local" class="mode-tab">
+              Antigravity / CLI
+            </button>
+            <button type="button" role="tab" id="tab-upgrade" aria-selected="false" aria-controls="panel-upgrade" class="mode-tab">
+              Upgrade to v4.4
+            </button>
+          </div>
+
+          <div id="panel-chatgpt" class="tab-panel" role="tabpanel" aria-labelledby="tab-chatgpt">
+            <div class="status-row">
+              <span class="status-pill">Recommended for everyone</span>
+              <span>~5 min setup · Zero code</span>
+            </div>
+            <a class="button button-dark" href="./downloads/observations-chatgpt-work-bundle.zip" download="observations-chatgpt-work-bundle.zip">
+              Download ChatGPT Work Bundle (.zip) <span>↓</span>
+            </a>
+            <ol class="install-steps">
+              <li><strong>Unzip &amp; create a Project:</strong> In ChatGPT Work, create a project named <code>Observations</code>, paste <code>PROJECT-INSTRUCTIONS.md</code>, and upload the <code>skills/</code> files.</li>
+              <li><strong>Connect Google Drive:</strong> Enable the Drive connector in your ChatGPT Work settings.</li>
+              <li><strong>Import your private Sheet:</strong> Import the two data-free CSV templates into a new <code>Observations Cards</code> Google Sheet.</li>
+              <li><strong>Run your first review:</strong> Ask <em>“Run daily Observations for today.”</em> Enable optional weekday/Friday schedules once you like the output.</li>
+            </ol>
+            <p class="fine-print">
+              Includes token-optimized compact Sheet reads (<code>A:G,Q:R</code>), verbatim quote guardrails, and human approval gates. Evidence is captured only when a review runs.
+            </p>
+          </div>
+
+          <div id="panel-local" class="tab-panel" role="tabpanel" aria-labelledby="tab-local" hidden>
+            <div class="status-row">
+              <span class="status-pill">v4.4 · Python 3.12+ stdlib</span>
+              <span>Zero pip packages</span>
+            </div>
+            <div class="download-stack">
+              <a class="button button-dark" href="./downloads/install-observations.sh" download="install-observations.sh">
+                Download Installer Script (.sh) <span>↓</span>
+              </a>
+              <a class="button button-outline" href="./downloads/observations-local-bundle.tar.gz" download="observations-local-bundle.tar.gz">
+                Download Offline Bundle (.tar.gz) <span>↓</span>
+              </a>
+            </div>
+            <div class="cmd-box">
+              <code id="install-cmd">bash install-observations.sh</code>
+              <button type="button" id="copy-btn" class="copy-btn">Copy</button>
+            </div>
+            <ol class="install-steps">
+              <li><strong>Run in your workspace:</strong> Installs <code>.agents/scripts/obs_*.py</code>, contracts, skills, and <code>.agents/VERSION</code> cleanly.</li>
+              <li><strong>Automatic 0-token verification:</strong> Runs <code>obs_validate.py contracts</code> to verify all 7 skills and 12 contracts.</li>
+              <li><strong>Direct REST &amp; 10K/mo cap:</strong> Use <code>obs_run.py weekly</code>, <code>manual</code>, <code>budget</code>, or <code>install-schedule</code> for local runs capped at ~10,000 tokens/month.</li>
+            </ol>
+            <p class="fine-print">
+              Works with Antigravity, Codex, and Claude Code. Source repo:
+              <a class="inline-link" href="https://github.com/ari-franklin/Observations" target="_blank" rel="noreferrer">
+                ari-franklin/Observations
+              </a>.
+            </p>
+          </div>
+
+          <div id="panel-upgrade" class="tab-panel" role="tabpanel" aria-labelledby="tab-upgrade" hidden>
+            <div class="status-row">
+              <span class="status-pill">Safe in-place upgrade · v4.4.0</span>
+              <span>Sheet &amp; Cards untouched</span>
+            </div>
+            <div class="upgrade-callout">
+              <strong>No data loss:</strong> Upgrading replaces only local scripts/skills or ChatGPT Project files. Your <code>Observations Cards</code> Google Sheet, <code>Settings</code>, and budget history stay untouched.
+            </div>
+            <div class="download-stack">
+              <a class="button button-dark" href="./downloads/install-observations.sh" download="install-observations.sh">
+                Download v4.4 Upgrader Script (.sh) <span>↓</span>
+              </a>
+              <a class="button button-outline" href="./downloads/observations-chatgpt-work-bundle.zip" download="observations-chatgpt-work-bundle.zip">
+                Download v4.4 ChatGPT Work Bundle (.zip) <span>↓</span>
+              </a>
+            </div>
+            <div class="cmd-box">
+              <code id="upgrade-cmd">bash install-observations.sh --upgrade</code>
+              <button type="button" id="copy-upgrade-btn" class="copy-btn">Copy</button>
+            </div>
+            <ol class="install-steps">
+              <li><strong>Antigravity / Codex / CLI:</strong> Download the script above into your workspace and run <code>bash install-observations.sh --upgrade</code>. Check for future releases anytime with <code>python3 .agents/scripts/obs_run.py check-update</code>.</li>
+              <li><strong>ChatGPT Work:</strong> Unzip the new bundle, replace <code>PROJECT-INSTRUCTIONS.md</code> and the <code>skills/</code> files in your existing Project—skip the CSV Sheet import.</li>
+            </ol>
+            <p class="fine-print">
+              Version manifest: <a class="inline-link" href="./version.json" target="_blank" rel="noreferrer">version.json</a> (v4.4.0).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer shell">
+        <a class="brand" href="#top"><span class="brand-mark">O</span>Observations</a>
+        <p>Observations · A calmer daily &amp; weekly practice for preserving signal in real work.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var tabs = {
+          chatgpt: { btn: document.getElementById('tab-chatgpt'), panel: document.getElementById('panel-chatgpt') },
+          local: { btn: document.getElementById('tab-local'), panel: document.getElementById('panel-local') },
+          upgrade: { btn: document.getElementById('tab-upgrade'), panel: document.getElementById('panel-upgrade') }
+        };
+
+        function select(mode) {
+          Object.keys(tabs).forEach(function (key) {
+            var active = key === mode;
+            tabs[key].btn.classList.toggle('is-active', active);
+            tabs[key].btn.setAttribute('aria-selected', String(active));
+            tabs[key].panel.hidden = !active;
+          });
+        }
+
+        Object.keys(tabs).forEach(function (key) {
+          tabs[key].btn.addEventListener('click', function () { select(key); });
+        });
+
+        var upgradeTriggers = document.querySelectorAll('[data-open-upgrade]');
+        upgradeTriggers.forEach(function (el) {
+          el.addEventListener('click', function () { select('upgrade'); });
+        });
+
+        if (window.location.hash === '#upgrade') {
+          select('upgrade');
+        }
+
+        function bindCopy(btnId, codeId) {
+          var btn = document.getElementById(btnId);
+          var codeEl = document.getElementById(codeId);
+          if (!btn || !codeEl) return;
+          btn.addEventListener('click', function () {
+            var text = codeEl.textContent || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                btn.textContent = 'Copied';
+                setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+              });
+            }
+          });
+        }
+
+        bindCopy('copy-btn', 'install-cmd');
+        bindCopy('copy-upgrade-btn', 'upgrade-cmd');
+        bindCopy('copy-onboarding-btn', 'onboarding-cmd');
+
+        // Keep private GitLab Pages downloads in-tab via fetch + Blob so OAuth never navigates to a 401 page.
+        document.querySelectorAll('a[download]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var href = link.getAttribute('href');
+            var filename = link.getAttribute('download') || 'download';
+            if (!href || !window.fetch || !window.URL || !window.URL.createObjectURL) return;
+            e.preventDefault();
+            fetch(href, { credentials: 'same-origin' })
+              .then(function (resp) {
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.blob();
+              })
+              .then(function (blob) {
+                var blobUrl = window.URL.createObjectURL(blob);
+                var tmp = document.createElement('a');
+                tmp.href = blobUrl;
+                tmp.download = filename;
+                document.body.appendChild(tmp);
+                tmp.click();
+                document.body.removeChild(tmp);
+                setTimeout(function () { window.URL.revokeObjectURL(blobUrl); }, 1000);
+              })
+              .catch(function () {
+                window.open(href, '_blank', 'noopener');
+              });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

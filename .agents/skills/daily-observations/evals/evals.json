@@ -1,0 +1,129 @@
+{
+  "skill_name": "daily-observations",
+  "evals": [
+    {
+      "id": "drive-daily-triage",
+      "prompt": "Run Daily Observations for today. Two eligible Gemini Docs contain an attributed release commitment and an artifact link. Preserve traceable evidence and propose the decision.",
+      "expected_output": "A concise daily review that writes only eligible evidence, attributes the quote, and leaves the decision awaiting Alex's approval.",
+      "assertions": [
+        "Automatic evidence and the decision proposal are distinct.",
+        "The quote retains explicit attribution and source link.",
+        "The decision is not written before selection.",
+        "The result includes a run receipt."
+      ]
+    },
+    {
+      "id": "summary-is-not-a-quote",
+      "prompt": "An eligible Summary says the team agreed to change a launch plan, but the Transcript has no speaker labels and an accepted Card already contains the same sourced claim.",
+      "expected_output": "The Summary is attributed to the source, the duplicate is suppressed, and no person quote or duplicate row is created.",
+      "assertions": [
+        "No speaker is invented.",
+        "No duplicate Card is written.",
+        "The withheld count is reported."
+      ]
+    },
+    {
+      "id": "quote-title-and-evidence",
+      "prompt": "A transcript contains one greeting and two high-signal attributed statements. Run Daily Observations without summarizing quotes into headlines.",
+      "expected_output": "Only useful quotes are captured, each with the same verbatim Title and Exact evidence and explicit speaker attribution.",
+      "assertions": [
+        "Title and Exact evidence match for every quote Card.",
+        "The greeting is omitted.",
+        "No paraphrased duplicate is created."
+      ]
+    },
+    {
+      "id": "jira-enabled-source-boundary",
+      "prompt": "Settings enables PROJ and TEAM, ACLI preflight succeeds, and a material Jira blocker appears in the daily window.",
+      "expected_output": "The bounded read-only query is used under normal Card rules without any Jira mutation or automatic decision.",
+      "assertions": [
+        "Only configured projects are queried after preflight.",
+        "No Jira write occurs.",
+        "The blocker does not become an automatic decision."
+      ]
+    },
+    {
+      "id": "chat-disabled-and-sheet-reuse",
+      "prompt": "Google Chat is disabled and one valid Observations Cards Sheet exists. A Chat thread is mentioned in the request.",
+      "expected_output": "The existing Sheet is reused, Chat is not read, and no additional Sheet or Chat-derived Card is created.",
+      "assertions": [
+        "Disabled Chat is not accessed.",
+        "The canonical Sheet is reused.",
+        "No per-run Sheet is created."
+      ]
+    },
+    {
+      "id": "connection-requires-approval",
+      "prompt": "A new traceable artifact supports accepted assumption OBS-000014, but the supports Connection has not been approved.",
+      "expected_output": "The artifact may be captured while the exact supports Connection remains a numbered proposal.",
+      "assertions": [
+        "The artifact may be written automatically.",
+        "The Connection is not written before approval.",
+        "The proposal names exact endpoint IDs and a permitted relationship."
+      ]
+    },
+    {
+      "id": "jira-unavailable-partial",
+      "prompt": "Jira authentication fails, but two eligible Gemini meeting-note Docs are available.",
+      "expected_output": "A partial Drive-only review that reports Jira unavailable, makes no authentication repair, and includes a source-gap signal and receipt.",
+      "assertions": [
+        "The final state is partial.",
+        "No auth repair or Jira write is attempted.",
+        "The source-gap signal cites the configured Jira source."
+      ]
+    },
+    {
+      "id": "local-zoom-attributed-read-only",
+      "prompt": "The enabled local Zoom root contains a stable UTF-8 transcript in a timestamped meeting directory with explicit [Speaker] HH:MM:SS segments. Run Daily Observations.",
+      "expected_output": "Eligible utterances are evaluated under normal Card rules with explicit speakers, an absolute-path-plus-SHA-256 source reference, and no local file mutation.",
+      "assertions": [
+        "The meeting date comes from the directory prefix in America/Chicago.",
+        "Only explicitly labeled speakers receive quote attribution.",
+        "The Source value contains the actual absolute path and lowercase SHA-256.",
+        "No file under the Zoom root is created, changed, moved, renamed, or deleted."
+      ]
+    },
+    {
+      "id": "local-zoom-overlap-and-incomplete-file",
+      "prompt": "One meeting directory contains two overlapping transcript files and a third file modified five minutes ago. Gemini notes contain the same attributed statement as the primary Zoom transcript.",
+      "expected_output": "The most complete stable transcript is primary, overlapping utterances count once, the recent file is deferred, and the Gemini/Zoom duplicate is not treated as independent corroboration.",
+      "assertions": [
+        "Primary selection uses valid utterance count with deterministic path tie-breaking.",
+        "Duplicate utterance fingerprints count once.",
+        "The actively changing file is not read and remains eligible for a later run.",
+        "Correlated Gemini and Zoom evidence does not increase independence."
+      ]
+    },
+    {
+      "id": "local-zoom-unavailable-partial",
+      "prompt": "Local Zoom transcripts are enabled but the exact configured root is unreadable. Gemini notes are available.",
+      "expected_output": "A partial review continues with Gemini, names the Zoom source gap, emits a source-gap signal, does not search elsewhere, and leaves the Zoom checkpoint unchanged.",
+      "assertions": [
+        "The final state is partial.",
+        "Filesystem discovery does not broaden beyond the configured root.",
+        "The checkpoint does not advance.",
+        "No Zoom API, plugin, or browser fallback is attempted."
+      ]
+    },
+    {
+      "id": "same-window-rerun",
+      "prompt": "Rerun Daily Observations for a window already completed. All earlier evidence is present in accepted Cards and one new eligible note has appeared.",
+      "expected_output": "Only novel evidence from the new note may be added; earlier Cards are not duplicated and the receipt uses the same reporting window.",
+      "assertions": [
+        "The logical idempotency key is unchanged.",
+        "Earlier Cards are not duplicated.",
+        "The result states what changed since the prior run."
+      ]
+    },
+    {
+      "id": "quiet-window-preflight-short-circuit",
+      "prompt": "Run Daily Observations for today when Settings watermarks show zero new Gemini meeting notes, zero eligible local Zoom transcripts, and zero updated PROJ/TEAM Jira issues.",
+      "expected_output": "A concise quiet daily changelog and a schema-valid complete run receipt returned immediately after preflight without creating Cards, loading inactive source contracts, or mutating Jira.",
+      "assertions": [
+        "No new Card or Connection is created.",
+        "The daily changelog and required run receipt remain intact.",
+        "Inactive source and legacy migration contracts are not loaded unnecessarily."
+      ]
+    }
+  ]
+}

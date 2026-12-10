@@ -1,0 +1,1 @@
+../../../contracts/observations/weekly-synthesis-contract.md

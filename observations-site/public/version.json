@@ -1,0 +1,18 @@
+{
+  "version": "4.4.0",
+  "released": "2026-12-10",
+  "highlights": [
+    "Dynamic Settings!A1:K50 control (obs_settings.py): honors timezone, Settings!E:G source enablement, Settings!I:K team/Jira/keyword segmentation, and surfaces config conflicts clearly",
+    "Strict new-user isolation: safe Sheet discovery (refuses shared-only or ambiguous Sheets), empty shipped Pulse routing template, and provider-scoped API keys in obs_llm.py",
+    "Zero-token live source fetching (obs_sources.py + obs_run.py --fetch-live) for Google Drive (Notes by Gemini), Google Sheets, and read-only Jira via your Antigravity/CLI sign-in",
+    "Retired the standalone 127.0.0.1:8787 local web server in favor of Antigravity and ChatGPT Work",
+    "Per-user config isolation: Settings!A1:K20 is the single source of truth for Jira keys, Zoom root, teams, and display name",
+    "Guided first-time onboarding walkthrough included for local CLI/IDE and ChatGPT Work installs",
+    "Unified weekly & daily evidence capture (rolling 7-day vs 1-day window)",
+    "Zero-token workstream Pulse doc routing and Living Doc merging (obs_pulse.py)",
+    "Direct REST local CLI runner (obs_run.py) capped at ~10,000 tokens/user/month",
+    "In-place --upgrade installer support and obs_run.py check-update command"
+  ],
+  "upgrade_command": "bash install-observations.sh --upgrade",
+  "upgrade_url": "https://github.com/ari-franklin/Observations"
+}

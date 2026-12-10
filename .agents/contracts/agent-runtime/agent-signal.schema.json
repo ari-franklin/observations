@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-signal.schema.json",
+  "title": "Advisory Agent Signal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sender",
+    "intended_receiver",
+    "type",
+    "reason",
+    "source_references",
+    "observed_at",
+    "expires_at",
+    "authority"
+  ],
+  "properties": {
+    "sender": { "type": "string", "minLength": 1 },
+    "intended_receiver": { "type": "string", "minLength": 1 },
+    "type": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string", "minLength": 1 },
+    "source_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "authority": { "const": "advisory" }
+  }
+}

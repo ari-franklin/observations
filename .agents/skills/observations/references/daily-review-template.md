@@ -1,0 +1,1 @@
+../../../contracts/observations/daily-review-template.md

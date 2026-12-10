@@ -1,0 +1,1 @@
+../../../contracts/observations/onboarding-walkthrough.md

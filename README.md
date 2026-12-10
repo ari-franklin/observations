@@ -1,88 +1,56 @@
 # Observations
 
-Observations is a privacy-conscious workflow for turning meeting notes into a personal, reviewable knowledge system. It pairs a private Google Sheet with reusable ChatGPT skills, helping you retain traceable context without treating every inference as fact.
+Observations helps you turn meeting notes and other work updates into a reviewable record of what happened. It keeps source-backed evidence in your own Google Sheet and presents interpretations for your approval. You can run it with an agent when you need it, or arrange a schedule once the manual workflow works.
 
-## Why Observations
+## How it works
 
-Meeting notes contain useful evidence—quotes, activities, links, and artifacts—but the meaning of that evidence requires judgment. Observations keeps those two jobs separate:
+1. Choose the sources you want to review, such as Gemini meeting notes in Google Drive, local Zoom text transcripts, or read-only Jira activity.
+2. Observations reads your settings, looks for new material, and checks for duplicates.
+3. It records traceable facts, artifacts, and attributed quotes as Cards. Each Card should point back to its source.
+4. It proposes interpretations, insights, decisions, and connections for you to review. Those are written only when you approve them.
+5. A daily review captures recent evidence; a weekly review brings accepted evidence together. An on-demand review can focus on one note or local text file.
 
-- Capture source-backed material in a durable `Cards` workspace.
-- Send interpretations, decisions, and insights to `Review` for a person to approve.
-- Keep scope, source selection, and review behavior in a single Settings tab.
+Your Sheet and source permissions remain under your control. A schedule does not collect anything until a run actually takes place. Jira access is read-only. Review outputs and source links before relying on them; the tool cannot replace your judgment.
 
-```text
-Chosen meeting notes
-        ↓
-ChatGPT skill reads Settings
-        ↓
-Cards: traceable evidence
-        ↓
-Review: interpretations awaiting approval
-```
+## What you need
 
-## What’s included
+- An agent environment that can use the included skills, such as Codex or another compatible coding agent. Python 3 and Git are needed for the local installer and scripts.
+- A Google account, a private Google Drive folder and a Google Sheet accessible to your agent. The agent needs suitable Drive and Sheets connections or credentials for the operations you ask it to perform.
+- Optional: access to your chosen Jira projects, local Zoom text transcripts, and an LLM provider for workflows that use one. Configure only the sources and providers you intend to use.
 
-- A static React landing page for explaining and installing the workflow.
-- Five portable ChatGPT skills for setup, lightweight review, weekly pulse, proposal review, and access troubleshooting.
-- An optional Google Apps Script importer for Gemini meeting-note metadata.
-- A project setup guide, reusable prompts, technical documentation, and a deterministic Project Kit generator.
+## Set up locally
 
-## Evidence boundary
+1. Clone this repository, then install the skills and scripts into the project where you want to use them:
 
-| Captured automatically | Requires review |
-| --- | --- |
-| Traceable quotes | Assumptions |
-| Activities | Learnings and insights |
-| Artifacts and source links | Decisions and outcome interpretations |
+   ```sh
+   git clone https://github.com/ari-franklin/Observations.git
+   cd Observations
+   ./install-observations.sh /path/to/your/project
+   ```
 
-This boundary is intentional: source material can be collected when it is traceable; an interpretation only becomes durable after human approval.
+   To upgrade an existing installation, add `--upgrade`. The installer preserves an existing Pulse routing configuration and does not modify your Sheet.
 
-## Getting started
+2. Open the target project in your agent and ask: **“Set up Observations.”** The [onboarding walkthrough](.agents/contracts/observations/onboarding-walkthrough.md) guides the agent through your preferences, sources, time zone, and Sheet settings. Start with manual runs; schedules are optional.
+3. Create or select your own private Drive folder and Sheet. The downloadable ChatGPT bundle contains starter CSVs for Settings and Cards. Consult the [Sheet contract](.agents/contracts/observations/sheet-contract.md) for the full structure and review the remaining tabs and fields your chosen workflows require.
+4. Enable only the sources you want, confirm that the agent can read them and update your Sheet, and run a small daily review. Inspect the resulting Cards and approve only the proposed interpretations you want to keep.
 
-1. Build the Project Kit with `npm run package-skills`.
-2. Install the included skill packages from `skills/` in a ChatGPT workspace that supports skills.
-3. Create an **Observations-Lite** ChatGPT project and add [`project/PROJECT-SETUP.md`](project/PROJECT-SETUP.md).
-4. Connect Google Drive with the account that owns your private Sheet copy.
-5. Copy the Sheet template, then run `@setup-observations-lite`.
-6. If using Gemini Notes, optionally install the importer in [`apps-script/gemini-meeting-importer/`](apps-script/gemini-meeting-importer/) before your first review.
+For a ChatGPT project, build or download `observations-chatgpt-work-bundle.zip`, follow its Quick Start, and connect your own Drive account. Local transcript access depends on the host environment and is not available in every ChatGPT setup.
 
-Schedules are optional. Start with a manual Lite Review or Weekly Pulse, then add a cadence only when it is useful to you.
+## Everyday use
 
-## Repository guide
+- “Run daily Observations for today.”
+- “Run weekly Observations.”
+- “Review this meeting note with on-demand Observations.” Supply a Google Doc link or a local UTF-8 text file that your environment can read.
+- Review the numbered proposals and explicitly approve the ones you want recorded.
 
-- [`src/`](src/) — landing-page source.
-- [`skills/`](skills/) — portable ChatGPT skill definitions and installation guide.
-- [`apps-script/gemini-meeting-importer/`](apps-script/gemini-meeting-importer/) — optional one-time importer.
-- [`project/`](project/) — ChatGPT project setup instructions.
-- [`scripts/`](scripts/) — Project Kit archive generator.
-- [`docs/`](docs/) — technical reference.
-- [`template/`](template/) — template provenance and schema guidance.
-- [`prompts/`](prompts/) — retained prompt artifacts.
+The daily, weekly, and on-demand skills are in [`.agents/skills`](.agents/skills); the contracts explain the evidence and review rules. [`.agents/scripts`](.agents/scripts) contains the local helpers. [`observations-site`](observations-site) contains the companion site and a script to rebuild the downloadable bundles.
 
-## Local development
-
-Requires Node.js 22 or later.
+## Develop and verify
 
 ```sh
-npm install
-npm run dev
+python3 -m unittest discover -s tests
+python3 .agents/scripts/obs_validate.py contracts
+python3 observations-site/scripts/build-bundles.py
 ```
 
-Before contributing, run the full verification suite:
-
-```sh
-npm run test
-npm run typecheck
-npm run lint
-npm run build
-```
-
-`npm run build` regenerates `public/downloads/observations-lite-project-kit.zip` and builds the static landing page into `dist/`.
-
-## Privacy and access
-
-Observations does not store or validate Google Drive credentials. Access to Google Drive depends on the account, workspace, and permissions you choose. If a source cannot be read or a Sheet cannot be updated, use `@troubleshoot-observations-access` to diagnose the gap; no durable update should occur until access is available.
-
-## Contributing
-
-Keep the evidence boundary intact: automatically captured content must be traceable to a source, and interpretations must remain review-gated until explicitly approved.
+These checks exercise local behavior and contracts. They do not verify your Google, Jira, or model-provider connections; test those separately with your own settings. The companion site has its own `package.json` for local development and builds.

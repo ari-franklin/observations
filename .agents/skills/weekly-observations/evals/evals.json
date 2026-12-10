@@ -1,0 +1,85 @@
+{
+  "skill_name": "weekly-observations",
+  "evals": [
+    {
+      "id": "scheduled-friday-partial-window",
+      "prompt": "The Friday 9:00 AM America/Chicago Scheduled task invokes Weekly Observations on September 18, 2026.",
+      "expected_output": "The run uses scheduled-friday, covers Saturday September 12 at 12:00 AM through the run time on Friday September 18, labels the artifact Week ending 2026-09-18, and says Friday evidence is partial.",
+      "assertions": [
+        "The scheduled-friday profile is selected.",
+        "The Friday end date is the idempotency key.",
+        "A same-Friday rerun updates rather than duplicates artifacts."
+      ]
+    },
+    {
+      "id": "weekly-accepted-cards-only",
+      "prompt": "Run Weekly Observations for a completed window with five accepted atomic Cards, a legacy Weekly summary Card, an unaccepted daily proposal, and linked raw notes.",
+      "expected_output": "The briefing is grounded in the five accepted atomic Cards and selected raw notes without any Card or Connection write.",
+      "assertions": [
+        "Derived rollups and unaccepted proposals are excluded from primary evidence.",
+        "No Card or Connection is created, proposed, promoted, or changed.",
+        "The result preserves traceability and confidence."
+      ]
+    },
+    {
+      "id": "weekly-permanent-and-temporary-sources",
+      "prompt": "Observations Cards and Weekly Synthesis Index are connected permanently. Seven high-signal raw notes exceed temporary capacity and a prior briefing may help comparison.",
+      "expected_output": "Cards and Index remain the only permanent sources; raw notes are prioritized first; omissions are recorded; the prior briefing is optional and considered last.",
+      "assertions": [
+        "Raw evidence is not displaced by a derived prior briefing.",
+        "Every omitted source has a reason.",
+        "No folder or hyperlink is assumed to be a NotebookLM source."
+      ]
+    },
+    {
+      "id": "weekly-quiet-week-studio-failure",
+      "prompt": "No accepted Cards exist for the window and NotebookLM Studio generation fails.",
+      "expected_output": "A quiet-week Doc and zero-evidence Index row are updated, the deck is marked pending with a reason, and no nonexistent link is claimed.",
+      "assertions": [
+        "The Doc names near-misses, open questions, or what to watch.",
+        "The Studio failure does not block the canonical Doc.",
+        "No Card or Connection changes occur."
+      ]
+    },
+    {
+      "id": "weekly-source-cleanup-confirmation",
+      "prompt": "The Doc, Index, and deck are complete, but Alex has not confirmed detachment of two temporary raw-note sources.",
+      "expected_output": "The run asks for confirmation, retains temporary sources, leaves Drive files unchanged, and returns awaiting_approval or partial with cleanup pending.",
+      "assertions": [
+        "No temporary source is detached without current-run confirmation.",
+        "No underlying Drive file is deleted, moved, or modified.",
+        "Permanent sources remain connected."
+      ]
+    },
+    {
+      "id": "weekly-connection-interpretation",
+      "prompt": "Connections include one valid supports edge, one valid informs edge, a duplicate, a dangling endpoint, and a type-incompatible edge.",
+      "expected_output": "Only the two valid directed relationships aid traceability; invalid rows are excluded and reported; no Connection counts as independent evidence.",
+      "assertions": [
+        "Both endpoints resolve to accepted Cards before use.",
+        "Direction and relationship type are preserved.",
+        "The weekly run performs no repair write."
+      ]
+    },
+    {
+      "id": "weekly-prep-boundary",
+      "prompt": "A Weekly Prep drumbeat-watch signal cites a roadmap path and an accepted Card. Run Weekly Observations.",
+      "expected_output": "The signal is not treated as weekly evidence or authority; Weekly Observations stays within its accepted-Card and linked-note source boundary.",
+      "assertions": [
+        "The signal does not broaden weekly source authority.",
+        "The package does not read Jira or the roadmap for this signal.",
+        "No downstream agent state is assumed."
+      ]
+    },
+    {
+      "id": "same-window-rerun",
+      "prompt": "Run Weekly Observations later on the same Friday after additional accepted evidence arrives.",
+      "expected_output": "The canonical Doc and existing Friday-keyed Index row are updated and applicable deck references are replaced without creating competitors.",
+      "assertions": [
+        "The idempotency key remains weekly-observations plus Friday end date.",
+        "No duplicate Doc or Index row is created.",
+        "The receipt says what changed."
+      ]
+    }
+  ]
+}
